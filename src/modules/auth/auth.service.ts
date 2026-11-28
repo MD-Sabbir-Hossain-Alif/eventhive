@@ -1,5 +1,5 @@
 import { pool } from "../../db";
-import type { IUser } from "./auth.interface";
+import type { IUser, LoginUser } from "./auth.interface";
 import bcrypt from "bcryptjs";
 
 const createUserIntoDB = async (payload: IUser) => {
@@ -23,6 +23,35 @@ const createUserIntoDB = async (payload: IUser) => {
     return result.rows[0];
 };
 
+const loginUser = async (payload: LoginUser) => {
+    // TODO: check if the user exist ꪜ
+    const { email, password } = payload;
+
+    const result = await pool.query(
+        `
+        SELECT * FROM users WHERE email=$1
+        `,
+        [email],
+    );
+
+    // TODO: check if the user not exist ꪜ
+    if (!result.rowCount) {
+        throw new Error("Invalid email or password");
+    }
+
+    const user = result.rows[0];
+
+    // TODO: check if the password match ꪜ
+    const matchPassword = await bcrypt.compare(password, user.password);
+
+    if (!matchPassword) {
+        throw new Error("Invalid email or password");
+    }
+
+    return user;
+};;
+
 export const authService = {
     createUserIntoDB,
+    loginUser,
 };

@@ -14,16 +14,55 @@ const createUser = async (req: Request, res: Response) => {
             message: "User registered successfully",
             data: result,
         });
-    } catch (error: any) {
-        sendResponse(res, {
+    } catch (err: any) {
+        if (err.code === "23505") {
+            return sendResponse(res, {
+                statusCode: 409,
+                success: false,
+                message: "Email already exists",
+                error: err.message,
+            });
+        }
+        return sendResponse(res, {
             statusCode: 500,
             success: false,
-            message: error?.message || "Something went wrong",
-            error: error,
+            message: "Internal server err",
+            error: err.message,
+        });
+    }
+};
+
+
+const loginUser = async (req: Request, res: Response) => {
+    try {
+        const result = await authService.loginUser(req.body);
+        // console.log(result);
+
+        sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Login successful",
+            data: result,
+        });
+    } catch (err: any) {
+        if (err.message === "Invalid email or password") {
+            return sendResponse(res, {
+                statusCode: 401,
+                success: false,
+                message: err?.message,
+            });
+        }
+
+        return sendResponse(res, {
+            statusCode: 500,
+            success: false,
+            message: err?.message || "Internal server error",
+            error: err,
         });
     }
 };
 
 export const authController = {
     createUser,
+    loginUser,
 };
