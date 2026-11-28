@@ -1,6 +1,8 @@
 import { pool } from "../../db";
 import type { IUser, LoginUser } from "./auth.interface";
 import bcrypt from "bcryptjs";
+import config from "../../config";
+import jwt from "jsonwebtoken";
 
 const createUserIntoDB = async (payload: IUser) => {
     const { name, email, password, role } = payload;
@@ -48,8 +50,22 @@ const loginUser = async (payload: LoginUser) => {
         throw new Error("Invalid email or password");
     }
 
-    return user;
-};;
+    // TODO: if pass all conditions then grnerate jwt token ꪜ
+    const jwtPayload = {
+        id: user.id,
+        role: user.role,
+    };
+
+    const accessToken = jwt.sign(jwtPayload, config.access_Secret, {
+        expiresIn: config.access_Token_Expires_In!,
+    });
+
+    delete user.password;
+    return {
+        token: accessToken,
+        user,
+    };
+};
 
 export const authService = {
     createUserIntoDB,
