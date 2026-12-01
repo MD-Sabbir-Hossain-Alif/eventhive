@@ -19,8 +19,8 @@ export const initDB = async () => {
             updated_at TIMESTAMPTZ DEFAULT NOW()
     );`);
 
-    // event create into db
-    await pool.query(`
+        // event create into db
+        await pool.query(`
             CREATE TABLE IF NOT EXISTS events (
             id SERIAL PRIMARY KEY,
             title VARCHAR(255) NOT NULL,
@@ -37,8 +37,25 @@ export const initDB = async () => {
             CHECK (available_seats <= total_seats)
     );`);
 
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS bookings (
+            id SERIAL PRIMARY KEY,
+            event_id INTEGER NOT NULL REFERENCES events(id) ON DELETE CASCADE,
+            attendee_id INTEGER NOT NULL REFERENCES users(id),
+            tickets_booked INTEGER NOT NULL CHECK (tickets_booked > 0),
+            total_price NUMERIC(20, 2) NOT NULL CHECK (total_price >= 0),
+            status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
+            CHECK (status IN ('confirmed', 'cancelled')),
+            created_at TIMESTAMPTZ DEFAULT NOW(),
+            updated_at TIMESTAMPTZ DEFAULT NOW()
+    );`);
+
         console.log("Database connected");
     } catch (error) {
         console.log(error);
     }
+
+    pool.on("error", (err) => {
+        console.error("Unexpected error on idle database client:", err.message);
+    });
 };
