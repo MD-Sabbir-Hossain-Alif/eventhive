@@ -60,10 +60,15 @@ const loginUser = async (payload: LoginUser) => {
         expiresIn: config.access_Token_Expires_In!,
     });
 
-    delete user.password;
+
     return {
-        token: accessToken,
-        user,
+        token: `Bearer ${accessToken}`,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role,
+        },
     };
 };
 

@@ -20,14 +20,12 @@ const createUser = async (req: Request, res: Response) => {
                 statusCode: 409,
                 success: false,
                 message: "Email already exists",
-                error: err.message,
             });
         }
         return sendResponse(res, {
             statusCode: 500,
             success: false,
-            message: "Internal server err",
-            error: err.message,
+            message: "Internal server error",
         });
     }
 };
@@ -49,15 +47,14 @@ const loginUser = async (req: Request, res: Response) => {
             return sendResponse(res, {
                 statusCode: 401,
                 success: false,
-                message: err?.message,
+                message: err.message,
             });
         }
 
         return sendResponse(res, {
             statusCode: 500,
             success: false,
-            message: err?.message || "Internal server error",
-            error: err,
+            message: "Internal server error",
         });
     }
 };
