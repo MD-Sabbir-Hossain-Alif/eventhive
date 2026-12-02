@@ -2,7 +2,7 @@ import type { Request, Response } from "express";
 
 import sendResponse from "../../utils/sendResponse";
 import { eventsService } from "./events.service";
-import { UPDATE_ERROR_STATUS } from "./events.interface";
+import { DELETE_ERROR_STATUS, UPDATE_ERROR_STATUS } from "./events.interface";
 
 const createEvent = async (req: Request, res: Response) => {
     try {
@@ -52,7 +52,6 @@ const getEvent = async (req: Request, res: Response) => {
     try {
         const { id } = req.params;
         const result = await eventsService.getEventFromDB(id as string);
-
         sendResponse(res, {
             statusCode: 200,
             success: true,
@@ -60,6 +59,13 @@ const getEvent = async (req: Request, res: Response) => {
             data: result,
         });
     } catch (err: any) {
+        if (err.message === "Event not found") {
+            return sendResponse(res, {
+                statusCode: 404,
+                success: false,
+                message: err.message,
+            });
+        }
         return sendResponse(res, {
             statusCode: 500,
             success: false,
@@ -104,9 +110,40 @@ const updateEvent = async (req: Request, res: Response) => {
     }
 };
 
+const deleteEvent = async (req: Request, res: Response) => {
+    try {
+        await eventsService.deleteFromDB(req.params.id as string, req.user!.id);
+
+        return sendResponse(res, {
+            statusCode: 200,
+            success: true,
+            message: "Event deleted successfully",
+        });
+    } catch (err: any) {
+        const statusCode = DELETE_ERROR_STATUS.get(err.message);
+
+        if (statusCode) {
+            return sendResponse(res, {
+                statusCode,
+                success: false,
+                message: err.message,
+            });
+        }
+
+        console.error(err);
+
+        return sendResponse(res, {
+            statusCode: 500,
+            success: false,
+            message: "Internal server error",
+        });
+    }
+};
+
 export const eventsController = {
     createEvent,
     getEvents,
     getEvent,
     updateEvent,
+    deleteEvent,
 };

@@ -35,3 +35,10 @@ export const UPDATE_ERROR_STATUS = new Map<string, number>([
     ["You are not allowed to update this event", 403],
     ["Event not found", 404],
 ]);
+
+export const DELETE_ERROR_STATUS = new Map<string, number>([
+    ["Invalid event id", 400],
+    ["Event not found", 404],
+    ["You are not allowed to delete this event", 403],
+    ["Event has confirmed bookings and cannot be deleted", 400],
+]);
