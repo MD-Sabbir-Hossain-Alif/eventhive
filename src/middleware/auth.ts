@@ -9,9 +9,11 @@ import type { Role } from "../types";
 
 const auth = (...roles: Role[]) => {
     return (req: Request, res: Response, next: NextFunction) => {
-        const header = req.headers.authorization;
+        //? now we can access with headers & cookies
+        const accessToken = req.headers.authorization || req.cookies.token;
+        // console.log(accessToken)
 
-        if (!header) {
+        if (!accessToken) {
             return sendResponse(res, {
                 statusCode: 401,
                 success: false,
@@ -20,7 +22,7 @@ const auth = (...roles: Role[]) => {
         }
 
         // accepts both "Bearer <token>" and "<token>"
-        const token = header.replace(/^Bearer\s+/i, "").trim();
+        const token = accessToken.replace(/^Bearer\s+/i, "").trim();
 
         if (!token) {
             return sendResponse(res, {

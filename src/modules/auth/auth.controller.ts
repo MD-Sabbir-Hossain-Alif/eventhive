@@ -36,6 +36,16 @@ const loginUser = async (req: Request, res: Response) => {
         const result = await authService.loginUser(req.body);
         // console.log(result);
 
+        // sending token into cookie
+        const { token } = result;
+        res.cookie("token", token, {
+            secure: false,
+            httpOnly: true,
+            sameSite: "lax",
+            maxAge: 86400,
+            path: "/",
+        });
+
         sendResponse(res, {
             statusCode: 200,
             success: true,
