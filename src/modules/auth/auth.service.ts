@@ -62,7 +62,7 @@ const loginUser = async (payload: LoginUser) => {
 
 
     return {
-        token: `Bearer ${accessToken}`,
+        token: accessToken,
         user: {
             id: user.id,
             name: user.name,

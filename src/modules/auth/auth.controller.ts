@@ -38,7 +38,7 @@ const loginUser = async (req: Request, res: Response) => {
 
         // sending token into cookie
         const { token } = result;
-        res.cookie("token", token, {
+        res.cookie("token", `Bearer ${token}`, {
             secure: false,
             httpOnly: true,
             sameSite: "lax",

@@ -7,10 +7,11 @@ dotenv.config({
 });
 
 const config = {
-    port: process.env.PORT,
+    port: process.env.PORT || 5000,
     connectionString: process.env.DATABASE_URL as string,
-    access_Secret: process.env.JWT_ACCESS_SECRET as string,
-    access_Token_Expires_In: process.env.ACCESS_TOKEN_EXPIRES_IN as SignOptions["expiresIn"],
+    access_Secret: process.env.JWT_SECRET as string,
+    access_Token_Expires_In: process.env
+        .JWT_EXPIRES_IN as SignOptions["expiresIn"],
 };
 
 export default config;

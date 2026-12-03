@@ -55,7 +55,7 @@ const getEvent = async (req: Request, res: Response) => {
         sendResponse(res, {
             statusCode: 200,
             success: true,
-            message: "Events retrieved successfully",
+            message: "Event retrieved successfully",
             data: result,
         });
     } catch (err: any) {
@@ -101,7 +101,7 @@ const updateEvent = async (req: Request, res: Response) => {
             });
         }
 
-        console.error(err);
+        // console.error(err);
         return sendResponse(res, {
             statusCode: 500,
             success: false,
@@ -118,6 +118,7 @@ const deleteEvent = async (req: Request, res: Response) => {
             statusCode: 200,
             success: true,
             message: "Event deleted successfully",
+            data: null,
         });
     } catch (err: any) {
         const statusCode = DELETE_ERROR_STATUS.get(err.message);
@@ -130,7 +131,7 @@ const deleteEvent = async (req: Request, res: Response) => {
             });
         }
 
-        console.error(err);
+        // console.error(err);
 
         return sendResponse(res, {
             statusCode: 500,

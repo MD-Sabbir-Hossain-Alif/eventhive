@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { bookingsService } from "./booking.service";
 import sendResponse from "../../utils/sendResponse";
+import apiError from "../../errors";
 
 const createBooking = async (req: Request, res: Response) => {
     try {
@@ -16,6 +17,13 @@ const createBooking = async (req: Request, res: Response) => {
             data: result,
         });
     } catch (err: any) {
+        if (err instanceof apiError) {
+            return sendResponse(res, {
+                statusCode: err.statusCode,
+                success: false,
+                message: err.message,
+            });
+        }
         return sendResponse(res, {
             statusCode: 500,
             success: false,
@@ -35,6 +43,13 @@ const getMyBookings = async (req: Request, res: Response) => {
             data: result,
         });
     } catch (err: any) {
+        if (err instanceof apiError) {
+            return sendResponse(res, {
+                statusCode: err.statusCode,
+                success: false,
+                message: err.message,
+            });
+        }
         return sendResponse(res, {
             statusCode: 500,
             success: false,
@@ -51,12 +66,19 @@ const cancelBooking = async (req: Request, res: Response) => {
         );
 
         sendResponse(res, {
-            success: false,
+            success: true,
             statusCode: 200,
             message: "Booking cancelled successfully",
             data: result,
         });
     } catch (err: any) {
+        if (err instanceof apiError) {
+            return sendResponse(res, {
+                statusCode: err.statusCode,
+                success: false,
+                message: err.message,
+            });
+        }
         return sendResponse(res, {
             statusCode: 500,
             success: false,
