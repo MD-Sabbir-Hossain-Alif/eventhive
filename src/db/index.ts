@@ -15,8 +15,8 @@ export const initDB = async () => {
             password VARCHAR(255) NOT NULL,
             role VARCHAR(20) NOT NULL DEFAULT 'attendee'
             CHECK (role IN ('attendee', 'organizer')),
-            created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-            updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );`);
 
         // event create into db
@@ -32,8 +32,8 @@ export const initDB = async () => {
             available_seats INTEGER NOT NULL CHECK (available_seats >= 0),
             price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
             organizer_id INTEGER NOT NULL REFERENCES users(id),
-            created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-            updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
             CHECK (available_seats <= total_seats)
     );`);
 
@@ -46,8 +46,8 @@ export const initDB = async () => {
             total_price NUMERIC(20, 2) NOT NULL CHECK (total_price >= 0),
             status VARCHAR(20) NOT NULL DEFAULT 'confirmed'
             CHECK (status IN ('confirmed', 'cancelled')),
-            created_at TIMESTAMPTZ DEFAULT NOW() NOT NULL,
-            updated_at TIMESTAMPTZ DEFAULT NOW() NOT NULL
+            created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+            updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );`);
 
         console.log("Database connected");

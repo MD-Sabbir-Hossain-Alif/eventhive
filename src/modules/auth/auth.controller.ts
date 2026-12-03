@@ -42,7 +42,6 @@ const loginUser = async (req: Request, res: Response) => {
             secure: false,
             httpOnly: true,
             sameSite: "lax",
-            maxAge: 86400,
             path: "/",
         });
 
