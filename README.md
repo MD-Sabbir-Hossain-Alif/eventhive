@@ -6,7 +6,7 @@
 | :--- | :--- |
 | **Live API** | https://eventhive-delta.vercel.app |
 | **GitHub** | https://github.com/MD-Sabbir-Hossain-Alif/eventhive |
-| **Interview Video** | `<ADD YOUR PUBLIC VIDEO LINK HERE>` |
+| **Interview Video** | https://www.youtube.com/watch?v=YuwqJdhQyeg |
 
 ---
 
@@ -436,7 +436,7 @@ Rules, in order: booking must exist (`404`) → must belong to you (`403`) → m
 
 ## 🎤 Technical Interview Video
 
-`<ADD YOUR PUBLIC VIDEO LINK HERE>` — answers to questions `<N>` and `<N>`.
+[Technical Interview Video Link](https://www.youtube.com/watch?v=YuwqJdhQyeg) — answers to questions 1. JWT Authentication Flow and 2. Role-Based Authorization.
 
 ## 👤 Author
 
