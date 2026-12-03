@@ -13,11 +13,11 @@
     "devEngines": {
         "packageManager": {
             "name": "pnpm",
-            "version": "12.23.0",
+            "version": "12.25.1",
             "onFail": "download"
         }
     },
-    "packageManager": "pnpm@12.23.0",
+    "packageManager": "pnpm@12.25.1",
     "type": "module",
     "devDependencies": {
         "@types/express": "^5.0.6",

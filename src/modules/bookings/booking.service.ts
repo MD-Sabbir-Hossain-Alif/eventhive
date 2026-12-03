@@ -123,7 +123,71 @@ const getMyBookingsFromDB = async (userId: number) => {
     }));
 };
 
+const cancelBooking = async (id: string, userId: number) => {
+    if (!/^[1-9]\d*$/.test(id) || Number(id) > MAX_INT) {
+        throw new apiError(400, "Invalid booking id");
+    }
+    const bookingId = Number(id);
+
+    return withTransaction(async (client) => {
+        const bookingResult = await client.query(
+            `SELECT * FROM bookings WHERE id = $1`,
+            [bookingId],
+        );
+        const booking = bookingResult.rows[0];
+
+        if (!booking) {
+            throw new apiError(404, "Booking not found");
+        }
+        if (booking.attendee_id !== userId) {
+            throw new apiError(
+                403,
+                "You are not allowed to cancel this booking",
+            );
+        }
+        if (booking.status === "cancelled") {
+            throw new apiError(409, "Booking is already cancelled");
+        }
+
+        //TODO: lock the event row first
+        const eventResult = await client.query(
+            `SELECT date FROM events WHERE id = $1 FOR UPDATE`,
+            [booking.event_id],
+        );
+
+        if (new Date(eventResult.rows[0].date).getTime() <= Date.now()) {
+            throw new apiError(
+                400,
+                "Event has already started; booking cannot be cancelled",
+            );
+        }
+
+        const result = await client.query(
+            `
+            UPDATE bookings
+            SET status = 'cancelled', updated_at = NOW()
+            WHERE id = $1 AND status = 'confirmed'
+            RETURNING *
+            `,
+            [bookingId],
+        );
+
+        if (!result.rowCount) {
+            throw new apiError(409, "Booking is already cancelled");
+        }
+
+        await client.query(
+            `UPDATE events SET available_seats = available_seats + $1, updated_at = NOW() WHERE id = $2`,
+            [booking.tickets_booked, booking.event_id],
+        );
+
+        return result.rows[0];
+    });
+};
+
+
 export const bookingsService = {
     createBookingIntoDB,
     getMyBookingsFromDB,
+    cancelBooking,
 };
